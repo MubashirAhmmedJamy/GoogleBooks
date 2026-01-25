@@ -1,0 +1,44 @@
+## Build results
+bin/
+obj/
+
+## Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Rider / VS Code
+.idea/
+.vscode/
+
+## OS files
+Thumbs.db
+.DS_Store
+
+## Logs
+*.log
+
+## NuGet
+*.nupkg
+.nuget/
+packages/
+
+## Test results
+TestResults/
+
+## Environment files
+.env
+.env.*
+
+## Docker
+docker-compose.override.yml
+
+## Publish output
+publish/
+
+## Coverage
+coverage/
+*.coverage
+*.coveragexml

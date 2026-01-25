@@ -1,0 +1,6 @@
+@GoogleBooks_HostAddress = http://localhost:5228
+
+GET {{GoogleBooks_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
