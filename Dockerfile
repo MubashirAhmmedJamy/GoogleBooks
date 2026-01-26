@@ -6,7 +6,7 @@ WORKDIR /app
 # Copy solution and project files
 # .NET 10 SDK understands the .slnx format
 COPY *.slnx ./
-COPY *.csproj ./GoogleBooks/
+COPY GoogleBooks/*.csproj ./GoogleBooks/
 
 # Restore dependencies using the solution file
 RUN dotnet restore
