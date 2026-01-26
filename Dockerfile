@@ -1,12 +1,14 @@
 # -------- BUILD STAGE --------
-FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+# Use the .NET 10.0 SDK image (Ubuntu is now the default base in .NET 10)
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /app
 
 # Copy solution and project files
+# .NET 10 SDK understands the .slnx format
 COPY *.slnx ./
 COPY GoogleBooks/*.csproj ./GoogleBooks/
 
-# Restore dependencies
+# Restore dependencies using the solution file
 RUN dotnet restore
 
 # Copy everything else
@@ -19,7 +21,8 @@ RUN dotnet publish GoogleBooks/GoogleBooks.csproj \
     --no-restore
 
 # -------- RUNTIME STAGE --------
-FROM mcr.microsoft.com/dotnet/aspnet:8.0
+# Use the lighter .NET 10.0 ASPNET runtime image
+FROM mcr.microsoft.com/dotnet/aspnet:10.0
 WORKDIR /app
 
 COPY --from=build /app/publish .
