@@ -3,6 +3,10 @@
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /app
 
+
+# Disable SSL verification for NuGet (Temporary fix)
+ENV DOTNET_SYSTEM_NET_HTTP_USESOCKETSHTTPHANDLER=0
+
 # Copy solution and project files
 # .NET 10 SDK understands the .slnx format
 COPY *.slnx ./
