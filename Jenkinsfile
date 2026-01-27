@@ -7,7 +7,7 @@ kind: Pod
 spec:
   containers:
   - name: kaniko
-    image: gcr.io/kaniko-project/executor:latest
+    image: gcr.io/kaniko-project/executor:debug:latest
     command:
     - cat
     tty: true
@@ -39,10 +39,4 @@ spec:
               --context=\$(pwd) \
               --dockerfile=Dockerfile \
               --destination=mubashirjamy/googlebooks:\${BUILD_NUMBER} \
-              --destination=mubashirjamy/googlebooks:latest
-          """
-        }
-      }
-    }
-  }
-}
+              --destination=mubashirjamy/google
