@@ -8,17 +8,10 @@ spec:
   containers:
   - name: kaniko
     image: gcr.io/kaniko-project/executor:latest
-<<<<<<< HEAD
-    args:
-    - --context=.
-    - --dockerfile=Dockerfile
-    - --destination=mubashirjamy/googlebooks:\${BUILD_NUMBER}
-=======
     command:
     - sleep
     args:
     - 999999
->>>>>>> 0aa23b2 (Jenkinsfile fixed)
     volumeMounts:
     - name: docker-config
       mountPath: /kaniko/.docker
@@ -27,15 +20,6 @@ spec:
     secret:
       secretName: dockerhub-creds
 """
-<<<<<<< HEAD
-    }
-  }
-  stages {
-    stage('Build & Push') {
-      steps {
-        container('kaniko') {
-          sh '/kaniko/executor'
-=======
     }
   }
 
@@ -57,7 +41,6 @@ spec:
               --destination=mubashirjamy/googlebooks:\${BUILD_NUMBER} \
               --destination=mubashirjamy/googlebooks:latest
           """
->>>>>>> 0aa23b2 (Jenkinsfile fixed)
         }
       }
     }
