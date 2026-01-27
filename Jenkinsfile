@@ -8,6 +8,9 @@ spec:
   containers:
   - name: kaniko
     image: gcr.io/kaniko-project/executor:latest
+    command:
+    - cat
+    tty: true
     volumeMounts:
     - name: docker-config
       mountPath: /kaniko/.docker/config.json
