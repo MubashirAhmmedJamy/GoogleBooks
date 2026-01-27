@@ -7,12 +7,10 @@ kind: Pod
 spec:
   containers:
   - name: kaniko
-    image: gcr.io/kaniko-project/executor:latest
+    image: gcr.io/kaniko-project/executor:debug
     volumeMounts:
     - name: docker-config
-      mountPath: /kaniko/.docker/config.json
-      subPath: .dockerconfigjson
-      readOnly: true
+      mountPath: /kaniko/.docker
   volumes:
   - name: docker-config
     secret:
