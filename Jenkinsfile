@@ -10,7 +10,9 @@ spec:
     image: gcr.io/kaniko-project/executor:latest
     volumeMounts:
     - name: docker-config
-      mountPath: /kaniko/.docker
+      mountPath: /kaniko/.docker/config.json
+      subPath: .dockerconfigjson
+      readOnly: true
   volumes:
   - name: docker-config
     secret:
