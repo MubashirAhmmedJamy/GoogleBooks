@@ -19,7 +19,7 @@ spec:
       secretName: dockerhub-creds
       items:
         - key: .dockerconfigjson
-          path: config.json  # Forces the file to be named 'config.json'
+          path: config.json
 """
     }
   }
@@ -28,9 +28,9 @@ spec:
       steps {
         container('kaniko') {
           sh """
-          /kaniko/executor --context=\${WORKSPACE} \
+          /kaniko/executor --context=${WORKSPACE} \
             --dockerfile=Dockerfile \
-            --destination=mubashirjamy/googlebooks:\${BUILD_NUMBER}
+            --destination=mubashirjamy/googlebooks:${BUILD_NUMBER}
           """
         }
       }
