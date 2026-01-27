@@ -1,3 +1,8 @@
 <Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".gitignore" />
+    <File Path="Dockerfile" />
+    <File Path="Jenkinsfile" />
+  </Folder>
   <Project Path="GoogleBooks/GoogleBooks.csproj" />
 </Solution>
