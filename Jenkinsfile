@@ -39,4 +39,12 @@ spec:
               --context=\$(pwd) \
               --dockerfile=Dockerfile \
               --destination=mubashirjamy/googlebooks:\${BUILD_NUMBER} \
-              --destination=mubashirjamy/google
+              --destination=mubashirjamy/googlebooks:latest \
+              --skip-tls-verify \
+              --verbosity info
+          """
+        }
+      }
+    }
+  }
+}
