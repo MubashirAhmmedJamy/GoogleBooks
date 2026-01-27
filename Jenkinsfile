@@ -7,11 +7,9 @@ kind: Pod
 spec:
   containers:
   - name: kaniko
-    image: gcr.io/kaniko-project/executor:latest
-    args:
-    - --context=.
-    - --dockerfile=Dockerfile
-    - --destination=mubashirjamy/googlebooks:\${BUILD_NUMBER}
+    image: gcr.io/kaniko-project/executor:debug
+    command: ["/busybox/cat"]
+    tty: true
     volumeMounts:
     - name: docker-config
       mountPath: /kaniko/.docker
@@ -19,6 +17,9 @@ spec:
   - name: docker-config
     secret:
       secretName: dockerhub-creds
+      items:
+        - key: .dockerconfigjson
+          path: config.json  # Forces the file to be named 'config.json'
 """
     }
   }
@@ -26,7 +27,11 @@ spec:
     stage('Build & Push') {
       steps {
         container('kaniko') {
-          sh '/kaniko/executor'
+          sh """
+          /kaniko/executor --context=\${WORKSPACE} \
+            --dockerfile=Dockerfile \
+            --destination=mubashirjamy/googlebooks:\${BUILD_NUMBER}
+          """
         }
       }
     }
