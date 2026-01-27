@@ -8,10 +8,6 @@ spec:
   containers:
   - name: kaniko
     image: gcr.io/kaniko-project/executor:latest
-    command:
-    - sleep
-    args:
-    - 999999
     volumeMounts:
     - name: docker-config
       mountPath: /kaniko/.docker
@@ -26,7 +22,6 @@ spec:
   stages {
     stage('Checkout Code') {
       steps {
-        // Clone the Git repo into the workspace
         checkout scm
       }
     }
