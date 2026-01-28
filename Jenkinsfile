@@ -8,6 +8,10 @@ spec:
   containers:
   - name: kaniko
     image: gcr.io/kaniko-project/executor:debug
+    # These three lines are the fix:
+    command: ["/busybox/cat"]
+    tty: true
+    imagePullPolicy: IfNotPresent
     volumeMounts:
     - name: docker-config
       mountPath: /kaniko/.docker
@@ -15,6 +19,9 @@ spec:
   - name: docker-config
     secret:
       secretName: dockerhub-creds
+      items:
+        - key: .dockerconfigjson
+          path: config.json
 """
     }
   }
@@ -29,14 +36,14 @@ spec:
     stage('Build & Push Docker Image') {
       steps {
         container('kaniko') {
+          // Use ${WORKSPACE} instead of $(pwd) for better reliability
           sh """
             /kaniko/executor \
-              --context=\$(pwd) \
+              --context=${WORKSPACE} \
               --dockerfile=Dockerfile \
-              --destination=mubashirjamy/googlebooks:\${BUILD_NUMBER} \
+              --destination=mubashirjamy/googlebooks:${BUILD_NUMBER} \
               --destination=mubashirjamy/googlebooks:latest \
-              --skip-tls-verify \
-              --verbosity info
+              --verbosity=info
           """
         }
       }
